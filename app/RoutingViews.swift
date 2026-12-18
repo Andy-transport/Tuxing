@@ -195,8 +195,13 @@ struct TimeSpaceDiagramView: View {
             let rowHeight: CGFloat = 30
             let topPad: CGFloat = 26
             let chartHeight = topPad + CGFloat(allStations.count) * rowHeight + 8
-            let pxPerMinute: CGFloat = 1.6
-            let chartWidth = max(560, CGFloat(maxMinute - minMinute) * pxPerMinute)
+            // Duo 展开 / iPad 宽屏：按容器宽度放大时空图利用横向空间（上限 4pt/分钟），
+            // 窄屏保持原 1.6pt/分钟横向滚动
+            GeometryReader { geo in
+            let span = CGFloat(maxMinute - minMinute)
+            let available = max(0, geo.size.width - 74)
+            let pxPerMinute: CGFloat = min(4, max(1.6, available / max(span, 1)))
+            let chartWidth = max(560, span * pxPerMinute)
             let x: (Int) -> CGFloat = { minutes in
                 CGFloat(minutes - minMinute) * pxPerMinute
             }
@@ -262,6 +267,8 @@ struct TimeSpaceDiagramView: View {
                     .frame(width: chartWidth, height: chartHeight, alignment: .topLeading)
                 }
             }
+            }
+            .frame(height: chartHeight)
             let missing = nodes.filter { timetables[$0.code] == nil }.map(\.code)
             if !missing.isEmpty {
                 Text("没拿到时刻、未画进时空图：\(missing.joined(separator: "、"))（链图里仍收录）")
@@ -529,6 +536,7 @@ struct RoutingQueryView: View {
                     }
                 }
                 .padding()
+                .ttReadableWidth(1180)
             }
             .ttPageBackground()
             .navigationTitle("交路")
@@ -610,11 +618,12 @@ struct AboutView: View {
                 }
                 .listRowBackground(Color(UIColor.secondarySystemGroupedBackground))
                 Section("版本") {
-                    HStack { Text("版本"); Spacer(); Text("1.0.0 (14)").foregroundColor(.secondary) }
+                    HStack { Text("版本"); Spacer(); Text("1.0.0 (16)").foregroundColor(.secondary) }
                 }
                 .listRowBackground(Color(UIColor.secondarySystemGroupedBackground))
             }
             .scrollContentBackground(.hidden)
+            .ttReadableWidth(860)
             .ttPageBackground()
             .navigationTitle("关于")
         }

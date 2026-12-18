@@ -14,7 +14,7 @@
 
 ## 数据来源与许可
 
-- 离线时刻数据：[wensimehrp/chinese-railway-gtfs](https://github.com/wensimehrp/chinese-railway-gtfs)（中国铁路时刻表 GTFS），以 **CC BY 4.0** 协议发布；本仓库的 `offline-pack/trains.json.gz` 为格式转换后的改编版本（剔除 shapes、字段重排），署名与许可原文见 `offline-pack/README.md` 与 `offline-pack/LICENSE.upstream.txt`。车站坐标来自 OpenStreetMap。
+- 离线时刻数据：[wensimehrp/chinese-railway-gtfs](https://github.com/wensimehrp/chinese-railway-gtfs)（中国铁路时刻表 GTFS），以 **CC BY 4.0** 协议发布；本仓库的离线包为格式转换后的改编版本（剔除 shapes、字段重排），以 `app/trains.json.gz.b64` 形式进仓，构建时由 build.sh 解码还原为 trains.json.gz，署名与许可原文见 `offline-pack/README.md` 与 `offline-pack/LICENSE.upstream.txt`。车站坐标来自 OpenStreetMap。
 - 时刻为图定时刻，非实时；临客、停运、晚点以 12306 为准。数据包不含余票与票价。
 - 交路数据为车迷社区整理，App 内原生重绘，不使用原始图片。
 

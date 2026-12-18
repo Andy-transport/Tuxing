@@ -269,6 +269,7 @@ struct PlanMapView: View {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
+        .ttReadableWidth(860)
     }
 
     private var emptyState: some View {

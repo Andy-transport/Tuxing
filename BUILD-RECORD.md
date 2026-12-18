@@ -86,3 +86,9 @@
 - App 记录「途行 TrackGo」Apple ID 6848956315（「途行」名称被占），Bundle com.andytransport.tietong，SKU tuxing-100。Bundle ID/描述文件 Tuxing App Store 已建（有效期至 2027-12-14）。
 - (14) 上传三次失败：缺 DT* 键/UIRequiredDeviceCapabilities、缺 Assets.car 图标目录与嵌套 CFBundleIconName、缺 CFBundleSupportedPlatforms（该次构建 14 已 INVALID）。修法：build.sh 加 actool 生成 Assets.car（CircleCI pipeline #90，commit b6f70f4），Info.plist 补 DT*（Xcode 27.3）、arm64、iPhoneOS、ITSAppUsesNonExemptEncryption=false、嵌套 CFBundleIconName，构建号升 15 重签上传。
 - 1.0.0 (15) 处理 VALID，2027-03-17 22:19 (UTC-7) 过期。内部组「内部」（自动分发全部构建）账号本人已加（INVITED）；外部组「外部测试」公开链接 https://testflight.apple.com/join/w8nMa48s 已启用，(15) 已加入并提交 Beta 审核 WAITING_FOR_REVIEW。审核联系人/反馈邮箱复用轻地铁同套，隐私政策 URL 无（轻地铁 beta 本地化亦无，未编造）。正式版未提交。
+
+## TestFlight 1.0.0 (16) — 2026-12-18 Duo/iPad 宽屏适配
+- 用户确认做 Duo/iPad 宽屏适配并按 Duo 规范图（左安全距离 20pt、右保留 84pt 控制栏/状态栏区由系统安全区避让；折叠竖屏 466x678 安全区 382x644、展开横屏 951x669 安全区 867x635 左右平铺对半、折叠横屏 678x466、展开竖屏 669x951 类 iPad 底部 tab+顶右状态区避让）。
+- 实现：内容限宽居中 ttReadableWidth（左补至 20pt）；车次主页卡片、结果/同城补充、详情停站+交路改 adaptive 网格（min 300，展开横/竖双列、折叠/iPhone 单列）；底栏 iOS 18+ sidebarAdaptable 系统原生；交路时空图按容器宽度放大（上限 4pt/分钟，窄屏原 1.6 横滚）；规划图/关于列表限宽；开屏居中与玻璃口径不变。iPhone/iPad 按宽度判定不受误伤。
+- 构建：commit dd535bb+b8cdd65 推 VitreaCard tietong-build 分支 tietong/ 子目录五文件，CircleCI pipeline #93 success。未签名包 ~/workspace/your_files/Tuxing-1.0.0-unsigned.ipa 3,872,443 B SHA256 da5ef8486c8e857dfe0817f642ff4e205640f7186daee0fbab845e098bea6de4；验包途行 1.0.0 (16)、com.andytransport.tietong、Assets.car 在包、域名仅 api.rail.re、无 12306.cn/kyfw。签名包 ~/workspace/tietong/Tuxing-1.0.0-16-signed.ipa 3,910,028 B。
+- 上传处理 VALID，2027-03-17 22:37 (UTC-7) 过期（北京时间 2027-03-18 13:37）。内部组「内部」已含 16（自动分发）；外部组「外部测试」已加入 16、公开链接 https://testflight.apple.com/join/w8nMa48s，但 Beta 审核提交被拒 422 ANOTHER_BUILD_IN_REVIEW——(15) 仍在 Beta 审核中，同 train 只能一版在审，须等 (15) 审核完成后再提交 (16)。无真机/模拟器结论，不称已适配好。

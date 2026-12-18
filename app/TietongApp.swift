@@ -30,6 +30,7 @@ struct TietongApp: App {
                     .tabItem { Label("关于", systemImage: "info.circle") }
                     .tag(4)
             }
+            .ttSidebarAdaptable()
             .onReceive(NotificationCenter.default.publisher(for: .ttMapSetStation)) { _ in
                 selectedTab = 0
             }
@@ -91,6 +92,19 @@ struct TietongApp: App {
                 try? await Task.sleep(for: .milliseconds(300))
                 showSplash = false
             }
+        }
+    }
+}
+
+
+extension View {
+    // Duo 展开 / iPad 宽屏底栏转系统原生侧栏（iOS 18+），折叠外屏与 iPhone 保持底栏
+    @ViewBuilder
+    func ttSidebarAdaptable() -> some View {
+        if #available(iOS 18.0, *) {
+            self.tabViewStyle(.sidebarAdaptable)
+        } else {
+            self
         }
     }
 }
