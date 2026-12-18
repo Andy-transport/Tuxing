@@ -1,0 +1,9 @@
+build/
+artifacts/
+*.ipa
+signing/
+*.mobileprovision
+*.p8
+*.cer
+*.p12
+.DS_Store

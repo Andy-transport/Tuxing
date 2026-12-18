@@ -1,0 +1,17 @@
+version: 2.1
+jobs:
+  build-ipa:
+    macos:
+      xcode: 27.3.0
+    steps:
+      - checkout
+      - run:
+          name: Build Tietong unsigned IPA
+          command: bash build.sh
+      - store_artifacts:
+          path: artifacts
+          destination: tietong-ipa
+workflows:
+  build:
+    jobs:
+      - build-ipa
