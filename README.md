@@ -34,6 +34,17 @@ bash build.sh   # 需要 macOS + Xcode（CI 使用 Xcode 27.3）
 - `icon/` — App 图标与开屏图（PNG + base64）
 - `offline-pack/` — 离线数据包、来源说明与上游许可原文
 - `build.sh` — 编译脚本（含 actool 生成 Assets.car）
-- `BUILD-RECORD.md` — 构建与交付记录
 
 签名材料（证书、描述文件、API 密钥）不进仓库。
+
+## 开源许可
+
+本仓库代码以 [MIT 许可](LICENSE) 开源，Copyright (c) 2026 Andy-transport。以下内容**不在 MIT 授权范围内**：
+
+- **离线时刻数据**：`app/trains.json.gz.b64` 与 `offline-pack/` 中的数据改编自 [wensimehrp/chinese-railway-gtfs](https://github.com/wensimehrp/chinese-railway-gtfs)，仍以 **CC BY 4.0** 发布，使用时须按该协议署名；车站坐标 © OpenStreetMap contributors。
+- **交路数据**：联网查询的交路数据来自 api.rail.re，权利归原站所有，本仓库不对其授权；请勿滥用调用（高频抓取、绕过缓存等），fork 后请评估自己的调用量。
+- **图标与名称**：`icon/` 中的 App 图标、开屏图以及「途行 TrackGo」名称不在 MIT 授权范围内，fork 时请更换为自己的图标与名称。
+
+Fork 构建前请把 Bundle ID `com.andytransport.tietong` 改成你自己的，并自备签名材料（证书、描述文件不进仓库）。
+
+注：本仓库为途行 1.0.0 (16) 的源码快照，后续版本尚未同步至此。
